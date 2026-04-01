@@ -830,6 +830,7 @@ class JSONSchemaGenerator:
                     prop_entity = self._get_prop(prop_entity_name)
                 except EntityUnknownError as e:
                     print_error_message(row_number, prop_name, e)
+                    row_number += 1
                     continue
             else:
                 prop_entity = None
@@ -846,6 +847,7 @@ class JSONSchemaGenerator:
                 prop_schema = _build_prop_schema(row_values, required, cardinality_multiple)
             except UnsupportedCardinalityError as e:
                 print_error_message(row_number, prop_name, e)
+                row_number += 1
                 continue
 
             self.props[prop_name] = prop_schema

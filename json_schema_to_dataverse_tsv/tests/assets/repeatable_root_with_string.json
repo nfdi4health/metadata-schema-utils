@@ -1,0 +1,14 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Array of strings",
+    "description": "",
+    "input_help": "",
+    "example": "",
+    "display_on_create": true,
+    "type": "array",
+    "items": {
+        "type": "string",
+        "enum": ["String 1", "String 2"]
+    },
+    "required": []
+}

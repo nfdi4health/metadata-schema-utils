@@ -1,0 +1,43 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Root",
+    "type": "object",
+    "properties": {
+        "compound_superfield": {
+            "title": "Compound field",
+            "description": "",
+            "example": "",
+            "input_help": "",
+            "display_on_create": true,
+            "type": "object",
+            "properties": {
+                "compound_subfield": {
+                    "title": "Subfield",
+                    "description": "Subfield description.",
+                    "example": "",
+                    "input_help": "",
+                    "display_on_create": true,
+                    "type": "object",
+                    "properties": {
+                        "compound_subsubfield": {
+                            "title": "Subsubfield",
+                            "description": "Subsubfield description.",
+                            "example": "",
+                            "input_help": "",
+                            "display_on_create": true,
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                },
+                "compound_subfield2": {
+                    "title": "Subfield 2",
+                    "description": "Subfield description 2.",
+                    "type": "string"
+                }
+            },
+            "required": []
+        }
+    },
+    "required": []
+}

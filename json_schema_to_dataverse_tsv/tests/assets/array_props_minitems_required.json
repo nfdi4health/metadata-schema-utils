@@ -1,0 +1,38 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Root",
+    "description": "",
+    "input_help": "",
+    "example": "",
+    "display_on_create": true,
+    "type": "object",
+    "properties": {
+        "strings1": {
+	        "title": "Array of strings 1",
+	        "description": "",
+	        "input_help": "",
+	        "example": "",
+	        "display_on_create": true,
+	        "type": "array",
+	        "minItems": 1,
+	        "items": {
+		        "type": "string",
+		        "enum": ["String 1", "String 2"]
+	        }
+	    },
+        "strings2": {
+	        "title": "Array of strings 2",
+	        "description": "",
+	        "input_help": "",
+	        "example": "",
+	        "display_on_create": true,
+	        "type": "array",
+	        "minItems": 1,
+	        "items": {
+		        "type": "string",
+		        "enum": ["String 1", "String 2"]
+	        }
+	    }
+    },
+    "required": ["strings2"]
+}

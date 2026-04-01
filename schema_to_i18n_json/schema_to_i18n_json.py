@@ -192,12 +192,6 @@ ISO_639_1_LANGUAGES = [
     "ZU (Zulu)"
 ]
 
-LOWER_LEVEL_ICD_10 = [
-    "Cholera (1A00)",
-    "Intestinal infection due to other Vibrio (1A01)",
-    "Intestinal infections due to Shigella (1A02)"
-]
-
 
 def remove_empty(value: str):
     if str(value).strip() == "-":
@@ -227,8 +221,6 @@ def format_value_set_for_i18n(value: str):
     # TODO do not hardcode these value sets
     if value == "Language names from the ISO 639-1 list":
         return ISO_639_1_LANGUAGES
-    if value == "Lower level ICD-10 (https://icd.who.int/browse10/2019/en), with autocomplete":
-        return LOWER_LEVEL_ICD_10
 
     return list(
         map(lambda x: re.sub(r"\s+", " ", x.strip()), value.split("\n")))
