@@ -913,6 +913,7 @@ def main():
     parser = argparse.ArgumentParser(description="Converts metadata schema CSV to JSON Schema file.")
     parser.add_argument("csv_file", help="path to CSV file")
     parser.add_argument("-c", "--no-conditions", dest="parse_conditions", action="store_false", help="don't parse conditions from cardinalities")
+    parser.add_argument("-p", "--postprocess", dest="postprocess", help="path to custom python script for postprocessing")
     args = parser.parse_args()
 
     df = pandas.read_csv(args.csv_file, sep=";")
@@ -942,9 +943,15 @@ def main():
     df["cardinality"] = df["cardinality"].replace(r"'", "\"", regex=True)
 
     out_file_name = os.path.splitext(os.path.basename(args.csv_file))[0] + ".json"
+    schema = JSONSchemaGenerator().from_csv(df, args.parse_conditions)
+
+    if args.postprocess:
+        from importlib.machinery import SourceFileLoader
+        postprocess_module = SourceFileLoader("postprocess", args.postprocess).load_module()
+        schema = postprocess_module.postprocess(schema)
 
     with open(out_file_name, "w", encoding="utf-8") as f:
-        json.dump(JSONSchemaGenerator().from_csv(df, args.parse_conditions), f, indent=4, ensure_ascii=False)
+        json.dump(schema, f, indent=4, ensure_ascii=False)
 
 
 if __name__ == "__main__":
