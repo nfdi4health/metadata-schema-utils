@@ -1,0 +1,229 @@
+{
+  "identifier": "1",
+  "classification": {
+    "resourceType": "Study"
+  },
+  "languages": [
+    "DE (German)",
+    "EN (English)"
+  ],
+  "webpage": "http://test.de",
+  "descriptionEnglish": {
+    "text": "This study...",
+    "language": "EN (English)"
+  },
+  "titles": [
+    {
+      "text": "Test Study",
+      "language": "EN (English)"
+    },
+    {
+      "language": "DE (German)",
+      "text": "Teststudie"
+    }
+  ],
+  "descriptionNonEnglish": [
+    {
+      "language": "DE (German)",
+      "text": "Diese Studie..."
+    }
+  ],
+  "acronyms": [
+    {
+      "language": "EN (English)",
+      "text": "TS"
+    },
+    {
+      "language": "DE (German)",
+      "text": "TS"
+    }
+  ],
+  "keywords": [
+    {
+      "code": "http://purl.bioontology.org/ontology/MESH/C045036",
+      "label": "testosterone-15 beta-bovine serum albumin conjugate | MESH > C045036"
+    }
+  ],
+  "contributors": [
+    {
+      "nameType": "Organisational",
+      "email": "org@org.de",
+      "phone": "01234",
+      "affiliation": [
+        {
+          "name": "Org",
+          "address": "Germany",
+          "webpage": "http://org.org",
+          "identifiers": [
+            {
+              "scheme": "ROR",
+              "identifier": "abc"
+            }
+          ]
+        }
+      ],
+      "organisational": {
+        "type": "Contact",
+        "name": "Test Org"
+      }
+    },
+    {
+      "nameType": "Personal",
+      "email": "test@org.de",
+      "phone": "01234",
+      "affiliation": [
+        {
+          "name": "Org",
+          "address": "Germany",
+          "webpage": "http://org.org"
+        }
+      ],
+      "personal": {
+        "identifiers": [
+          {
+            "scheme": "ORCID",
+            "identifier": "abcd"
+          }
+        ],
+        "type": "Contact",
+        "givenName": "Test",
+        "familyName": "Person"
+      }
+    }
+  ],
+  "ids": [
+    {
+      "resourceTypeGeneral": "Audiovisual",
+      "scheme": "LISSN",
+      "identifier": "test",
+      "date": "2023-01-18T23:00:00.000Z",
+      "relationType": "A describes B"
+    }
+  ],
+  "idsAlternative": [
+    {
+      "scheme": "NCT (ClinicalTrials.gov)",
+      "identifier": "test"
+    }
+  ],
+  "idsNfdi4health": [
+    {
+      "identifier": "23",
+      "relationType": "A describes B"
+    }
+  ],
+  "resourceDesign": {
+    "primaryDesign": "Non-interventional",
+    "primaryPurpose": "Pharmacogenetics",
+    "centers": "Multicentric",
+    "resourceGroupsOfDiseases": {
+      "generally": [
+        "Certain infectious or parasitic diseases (I)"
+      ]
+    },
+    "dataSource": {
+      "general": [
+        "Biological samples",
+        "Imaging data",
+        "Omics technology"
+      ],
+      "description": "...",
+      "biosamples": [
+        "Blood"
+      ],
+      "imaging": [
+        "Magnetic resonance imaging (MRI)"
+      ],
+      "omics": [
+        "Genomics"
+      ]
+    },
+    "hypothesis": "...",
+    "comment": "...",
+    "ethicsCommiteeApproval": "Unknown status of request approval",
+    "status": "Ongoing (I): Recruitment ongoing, but data collection not yet started",
+    "statusEnrollingByInvitation": "Yes",
+    "resourceStartDate": "2023-02-01T12:48:43.340Z",
+    "resourceEndDate": "2023-04-30T11:48:48.742Z",
+    "subject": "Person",
+    "sampling": {
+      "method": "Probability",
+      "probabilityMethod": "Simple random"
+    },
+    "eligibilityCriteria": {
+      "ageMin": {
+        "number": 1,
+        "timeUnit": "Years"
+      },
+      "ageMax": {
+        "number": 99,
+        "timeUnit": "Years"
+      },
+      "genders": [
+        "Male",
+        "Female"
+      ],
+      "inclusionCriteria": "...",
+      "exclusionCriteria": "..."
+    },
+    "countries": [
+      "Germany"
+    ],
+    "region": "NRW",
+    "population": "...",
+    "targetSampleSize": 500,
+    "obtainedSampleSize": 50,
+    "dataSharingPlan": {
+      "generally": "Yes, there is a plan to make data available",
+      "description": "...",
+      "datashield": "Yes",
+      "url": "http://test.de",
+      "supportingInformation": [
+        "Informed consent form"
+      ],
+      "timeFrame": "...",
+      "accessCriteria": "...",
+      "recordLinkage": false
+    },
+    "resourceConditions": [
+      {
+        "code": "http://test.de",
+        "classification": "Other vocabulary",
+        "label": "test"
+      }
+    ],
+    "resourceOutcomes": [
+      {
+        "type": "Primary",
+        "title": "a",
+        "description": "...",
+        "timeFrame": "..."
+      }
+    ],
+    "studyType": {
+      "nonInterventional": [
+        "Case-control"
+      ]
+    },
+    "nonInterventional": {
+      "timePerspectives": [
+        "Retrospective"
+      ],
+      "targetFollowUpDuration": {
+        "number": 5,
+        "timeUnit": "Years",
+        "frequency": 3
+      },
+      "biospecimenRetention": [
+        "Samples with DNA"
+      ],
+      "biospecimenDescription": "..."
+    },
+    "centersNumber": 3
+  },
+  "provenance": {
+    "dataSource": "Manually collected"
+  },
+  "nutritionalData": false,
+  "chronicDiseases": false
+}
