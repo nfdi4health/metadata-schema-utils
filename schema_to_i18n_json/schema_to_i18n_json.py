@@ -189,7 +189,7 @@ ISO_639_1_LANGUAGES = [
     "YO (Yoruba)",
     "ZA (Zhuang)",
     "ZH (Chinese)",
-    "ZU (Zulu)"
+    "ZU (Zulu)",
 ]
 
 
@@ -203,12 +203,37 @@ def replace_resource(value: str, replace_prefixes: bool):
     return_value = value
 
     if replace_prefixes:
-        return_value = re.sub(r"of the \[RESOURCE\]", "{{resource_type, add_prefix}}", return_value, flags=re.IGNORECASE)
-        return_value = re.sub(r"describing the \[RESOURCE\]", "{{resource_type, add_prefix(prefix: 'describing the')}}", return_value, flags=re.IGNORECASE)
-        return_value = re.sub(r"about the \[RESOURCE\]", "{{resource_type, add_prefix(prefix: 'about the')}}", return_value, flags=re.IGNORECASE)
-        return_value = re.sub(r"in the \[RESOURCE\]", "{{resource_type, add_prefix(prefix: 'in the')}}", return_value, flags=re.IGNORECASE)
+        return_value = re.sub(
+            r"of the \[RESOURCE\]",
+            "{{resource_type, add_prefix}}",
+            return_value,
+            flags=re.IGNORECASE,
+        )
+        return_value = re.sub(
+            r"describing the \[RESOURCE\]",
+            "{{resource_type, add_prefix(prefix: 'describing the')}}",
+            return_value,
+            flags=re.IGNORECASE,
+        )
+        return_value = re.sub(
+            r"about the \[RESOURCE\]",
+            "{{resource_type, add_prefix(prefix: 'about the')}}",
+            return_value,
+            flags=re.IGNORECASE,
+        )
+        return_value = re.sub(
+            r"in the \[RESOURCE\]",
+            "{{resource_type, add_prefix(prefix: 'in the')}}",
+            return_value,
+            flags=re.IGNORECASE,
+        )
 
-    return_value = re.sub(r"\[RESOURCE\]", "{{resource_type, lowercase}}", return_value, flags=re.IGNORECASE)
+    return_value = re.sub(
+        r"\[RESOURCE\]",
+        "{{resource_type, lowercase}}",
+        return_value,
+        flags=re.IGNORECASE,
+    )
 
     return return_value
 
@@ -222,8 +247,7 @@ def format_value_set_for_i18n(value: str):
     if value == "Language names from the ISO 639-1 list":
         return ISO_639_1_LANGUAGES
 
-    return list(
-        map(lambda x: re.sub(r"\s+", " ", x.strip()), value.split("\n")))
+    return list(map(lambda x: re.sub(r"\s+", " ", x.strip()), value.split("\n")))
 
 
 def convert_i18n(df):
@@ -231,29 +255,50 @@ def convert_i18n(df):
     for item in df.iterrows():
         prefix = re.sub(r"^Resource", "resource", item[1]["item"])
         prefix = re.sub(r"^Design", "resource.design", prefix)
-        prefix = re.sub(r"^DietAssessment", "resource.customMetadata.dietAssessment", prefix)
-        prefix = re.sub(r"^ChronicDiseasesEpidemiology", "resource.customMetadata.chronicDiseasesEpidemiology", prefix)
-        prefix = re.sub(r"^RecordLinkage", "resource.customMetadata.recordLinkage", prefix)
+        prefix = re.sub(
+            r"^DietAssessment", "resource.customMetadata.dietAssessment", prefix
+        )
+        prefix = re.sub(
+            r"^ChronicDiseasesEpidemiology",
+            "resource.customMetadata.chronicDiseasesEpidemiology",
+            prefix,
+        )
+        prefix = re.sub(
+            r"^RecordLinkage", "resource.customMetadata.recordLinkage", prefix
+        )
 
-        items[prefix] = format_for_i18n(item[1]['display_name'], replace_prefixes=True)
-        items[prefix + "_definition"] = format_for_i18n(item[1]['description'])
-        items[prefix + "_additional_information"] = format_for_i18n(item[1]['additional_information'])
-        items[prefix + "_short_input_help"] = format_for_i18n(item[1]['short_input_help'])
-        items[prefix + "_type"] = format_for_i18n(item[1]['data_type'])
-        items[prefix + "_cardinality"] = format_for_i18n(item[1]['cardinality']).replace("'", '\"')
-        items[prefix + "_placeholder"] = format_for_i18n(item[1]['input_example'])
-        if item[1]['allowed_values'] != "-":
-            items[prefix + "_valueset"] = format_value_set_for_i18n(item[1]["allowed_values"])
+        items[prefix] = format_for_i18n(item[1]["display_name"], replace_prefixes=True)
+        items[prefix + "_definition"] = format_for_i18n(item[1]["description"])
+        items[prefix + "_additional_information"] = format_for_i18n(
+            item[1]["additional_information"]
+        )
+        items[prefix + "_short_input_help"] = format_for_i18n(
+            item[1]["short_input_help"]
+        )
+        items[prefix + "_type"] = format_for_i18n(item[1]["data_type"])
+        items[prefix + "_cardinality"] = format_for_i18n(
+            item[1]["cardinality"]
+        ).replace("'", '"')
+        items[prefix + "_placeholder"] = format_for_i18n(item[1]["input_example"])
+        if item[1]["allowed_values"] != "-":
+            items[prefix + "_valueset"] = format_value_set_for_i18n(
+                item[1]["allowed_values"]
+            )
         else:
             if items[prefix + "_type"] == "boolean":
                 # default value set for boolean properties
                 items[prefix + "_valueset"] = ["Yes", "No"]
             else:
-                items[prefix + "_valueset"] = item[1]['allowed_values']
+                items[prefix + "_valueset"] = item[1]["allowed_values"]
     return items
 
 
-def extract_json_schema_properties(schema: Any, records: List[Dict[str, Any]], item_path: str = "Resource", keys_to_extract: List[str] = []) -> None:
+def extract_json_schema_properties(
+    schema: Any,
+    records: List[Dict[str, Any]],
+    item_path: str = "Resource",
+    keys_to_extract: List[str] = [],
+) -> None:
     """Recursively traverse the JSON Schema and extract values for keys_to_extract."""
     extracted_values = {key: schema.get(key, "") for key in keys_to_extract}
     if extracted_values["allowed_values"] == "":
@@ -266,14 +311,20 @@ def extract_json_schema_properties(schema: Any, records: List[Dict[str, Any]], i
     # if children exist, go deeper
     if schema["type"] == "object":
         for key, value in schema["properties"].items():
-            extract_json_schema_properties(value, records, f"{item_path}.{key}", keys_to_extract)
+            extract_json_schema_properties(
+                value, records, f"{item_path}.{key}", keys_to_extract
+            )
     if schema["type"] == "array" and schema["items"]["type"] == "object":
         for key, value in schema["items"]["properties"].items():
-            extract_json_schema_properties(value, records, f"{item_path}.{key}", keys_to_extract)
+            extract_json_schema_properties(
+                value, records, f"{item_path}.{key}", keys_to_extract
+            )
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Converts metadata schema CSV/JSON to i18n JSON file.")
+    parser = argparse.ArgumentParser(
+        description="Converts metadata schema CSV/JSON to i18n JSON file."
+    )
     parser.add_argument("schema_file", help="path to CSV/JSON schema definition")
     args = parser.parse_args()
 
@@ -282,16 +333,30 @@ def main():
 
     if schema_type == ".csv":
         df = pandas.read_csv(args.schema_file, sep=";")
-        df = df[["Item", "Data Type", "Cardinality",
-                 "Allowed Values",
-                 "Data element heading || Short name to display (display_name)",
-                 "Data element description (description)",
-                 "Data element additional information - general information (additional_information)",
-                 "Data element additional information - short input help (short_input_help)",
-                 "Data element additional information - input example (input_example)",
-                 ]]
-        df.columns = ["item", "data_type", "cardinality", "allowed_values",
-                      "display_name", "description", "additional_information", "short_input_help", "input_example"]
+        df = df[
+            [
+                "Item",
+                "Data Type",
+                "Cardinality",
+                "Allowed Values",
+                "Data element heading || Short name to display (display_name)",
+                "Data element description (description)",
+                "Data element additional information - general information (additional_information)",
+                "Data element additional information - short input help (short_input_help)",
+                "Data element additional information - input example (input_example)",
+            ]
+        ]
+        df.columns = [
+            "item",
+            "data_type",
+            "cardinality",
+            "allowed_values",
+            "display_name",
+            "description",
+            "additional_information",
+            "short_input_help",
+            "input_example",
+        ]
         df.fillna("", inplace=True)
         cols = [c for c in df.columns if c not in ["allowed_values"]]
         df[cols] = df[cols].replace(r"\s+", " ", regex=True)
@@ -299,7 +364,16 @@ def main():
     elif schema_type == ".json":
         with open(args.schema_file, "r", encoding="utf-8") as file:
             schema = json.load(file)
-        keys_to_extract = ["display_name", "description", "additional_information", "short_input_help", "data_type", "cardinality", "input_example", "allowed_values"]
+        keys_to_extract = [
+            "display_name",
+            "description",
+            "additional_information",
+            "short_input_help",
+            "data_type",
+            "cardinality",
+            "input_example",
+            "allowed_values",
+        ]
         records = []
         extract_json_schema_properties(schema, records, keys_to_extract=keys_to_extract)
         df = pandas.DataFrame(records)

@@ -21,13 +21,17 @@ class EntityHasWrongTypeError(Exception):
 
 class UnsupportedConditionOpError(Exception):
     def __init__(self, prop_name, op):
-        super().__init__('Unsupported operand found in conditional cardinality of property "%s": "%s"' % (prop_name,
-                                                                                                          op))
+        super().__init__(
+            'Unsupported operand found in conditional cardinality of property "%s": "%s"'
+            % (prop_name, op)
+        )
 
 
 class UnsupportedCardinalityError(Exception):
     def __init__(self, cardinality):
-        super().__init__('BackboneElement with cardinality "%s" not implemented' % cardinality)
+        super().__init__(
+            'BackboneElement with cardinality "%s" not implemented' % cardinality
+        )
 
 
 def init_schema():
@@ -289,8 +293,8 @@ def init_schema():
                     "Mayotte",
                     "South Africa",
                     "Zambia",
-                    "Zimbabwe"
-                ]
+                    "Zimbabwe",
+                ],
             },
             "Language_names_from_the_ISO_639-1_list": {
                 "type": "string",
@@ -477,10 +481,10 @@ def init_schema():
                     "YO (Yoruba)",
                     "ZA (Zhuang)",
                     "ZH (Chinese)",
-                    "ZU (Zulu)"
-                ]
-            }
-        }
+                    "ZU (Zulu)",
+                ],
+            },
+        },
     }
 
 
@@ -503,7 +507,9 @@ class JSONSchemaGenerator:
         except KeyError:
             raise EntityUnknownError(entity_name)
 
-    def _add_prop(self, prop_entity_name, prop_entity, prop_name_relative, prop, required):
+    def _add_prop(
+        self, prop_entity_name, prop_entity, prop_name_relative, prop, required
+    ):
         def _get_prop_type(prop):
             entity_items_type = None
             entity_type = prop["type"]
@@ -514,7 +520,9 @@ class JSONSchemaGenerator:
         if prop_entity:
             entity_type, entity_items_type = _get_prop_type(prop_entity)
 
-            if entity_type not in ["array", "object"] or (entity_items_type and entity_items_type != "object"):
+            if entity_type not in ["array", "object"] or (
+                entity_items_type and entity_items_type != "object"
+            ):
                 raise EntityHasWrongTypeError(prop_entity_name)
 
             elif entity_type == "array":
@@ -537,7 +545,9 @@ class JSONSchemaGenerator:
 
     def _parse_conditions_from_cardinality(self, cardinality, prop_name, prop):
 
-        def _create_subschema(prop_name, properties, required=False, for_if_condition=False, invert=False):
+        def _create_subschema(
+            prop_name, properties, required=False, for_if_condition=False, invert=False
+        ):
             current_prop_name = prop_name
             path = properties
             current_prop_is_innermost = True
@@ -548,11 +558,29 @@ class JSONSchemaGenerator:
 
                 current_prop = self._get_prop(current_prop_name)
                 current_prop_name_relative = current_prop_name.split(".")[-1]
-                if current_prop["type"] == "array" and type(path) is not bool and "type" not in path:
+                if (
+                    current_prop["type"] == "array"
+                    and type(path) is not bool
+                    and "type" not in path
+                ):
                     if for_if_condition:
-                        path = {"properties": {current_prop_name_relative: {"type": "array", "contains": path}}}
+                        path = {
+                            "properties": {
+                                current_prop_name_relative: {
+                                    "type": "array",
+                                    "contains": path,
+                                }
+                            }
+                        }
                     else:
-                        path = {"properties": {current_prop_name_relative: {"type": "array", "items": path}}}
+                        path = {
+                            "properties": {
+                                current_prop_name_relative: {
+                                    "type": "array",
+                                    "items": path,
+                                }
+                            }
+                        }
                 else:
                     path = {"properties": {current_prop_name_relative: path}}
 
@@ -571,12 +599,27 @@ class JSONSchemaGenerator:
             return path
 
         def _create_condition(if_cond, schema_then, schema_else):
-            if_cond_it, schema_then_it, schema_else_it = if_cond, schema_then, schema_else
-            search_innermost_array_prop, innermost_array_prop, path_to_innermost_array_prop = True, None, []
+            if_cond_it, schema_then_it, schema_else_it = (
+                if_cond,
+                schema_then,
+                schema_else,
+            )
+            (
+                search_innermost_array_prop,
+                innermost_array_prop,
+                path_to_innermost_array_prop,
+            ) = True, None, []
             if_inverted = False
 
-            if "not" in if_cond_it and "properties" in if_cond_it["not"] and len(if_cond_it["not"]["properties"].keys()) > 0:
-                if "properties" in if_cond_it and len(if_cond_it["properties"].keys()) > 0:
+            if (
+                "not" in if_cond_it
+                and "properties" in if_cond_it["not"]
+                and len(if_cond_it["not"]["properties"].keys()) > 0
+            ):
+                if (
+                    "properties" in if_cond_it
+                    and len(if_cond_it["properties"].keys()) > 0
+                ):
                     search_innermost_array_prop = False
                 else:
                     if_cond_it = if_cond_it["not"]
@@ -585,11 +628,20 @@ class JSONSchemaGenerator:
             # Walk through all three (if, then, else) simultaneously to find innermost shared array prop (if one exists)
             while search_innermost_array_prop:
                 if_properties, then_properties, else_properties = None, None, None
-                if "properties" in if_cond_it and len(if_cond_it["properties"].keys()) > 0:
+                if (
+                    "properties" in if_cond_it
+                    and len(if_cond_it["properties"].keys()) > 0
+                ):
                     if_properties = if_cond_it["properties"]
-                if "properties" in schema_then_it and len(schema_then_it["properties"].keys()) > 0:
+                if (
+                    "properties" in schema_then_it
+                    and len(schema_then_it["properties"].keys()) > 0
+                ):
                     then_properties = schema_then_it["properties"]
-                if "properties" in schema_else_it and len(schema_else_it["properties"].keys()) > 0:
+                if (
+                    "properties" in schema_else_it
+                    and len(schema_else_it["properties"].keys()) > 0
+                ):
                     else_properties = schema_else_it["properties"]
                 if not (if_properties and then_properties and else_properties):
                     break
@@ -598,13 +650,17 @@ class JSONSchemaGenerator:
                 top_level_prop_else = list(else_properties.keys())[0]
 
                 # If prop is shared...
-                if top_level_prop_if_cond == top_level_prop_then and \
-                        top_level_prop_then == top_level_prop_else:
+                if (
+                    top_level_prop_if_cond == top_level_prop_then
+                    and top_level_prop_then == top_level_prop_else
+                ):
                     # ...go down one layer
                     if_cond_it = if_properties[top_level_prop_if_cond]
                     schema_then_it = then_properties[top_level_prop_if_cond]
                     schema_else_it = else_properties[top_level_prop_if_cond]
-                    path_to_innermost_array_prop.extend(["properties", top_level_prop_then])
+                    path_to_innermost_array_prop.extend(
+                        ["properties", top_level_prop_then]
+                    )
 
                     # Check if it is an array prop...
                     if "type" in if_cond_it:
@@ -624,13 +680,25 @@ class JSONSchemaGenerator:
 
             if not innermost_array_prop:
                 # Reset
-                if_cond_it, schema_then_it, schema_else_it = if_cond, schema_then, schema_else
+                if_cond_it, schema_then_it, schema_else_it = (
+                    if_cond,
+                    schema_then,
+                    schema_else,
+                )
                 if_inverted = False
 
             if not if_inverted:
-                cond = {"if": if_cond_it, "then": schema_then_it, "else": schema_else_it}
+                cond = {
+                    "if": if_cond_it,
+                    "then": schema_then_it,
+                    "else": schema_else_it,
+                }
             else:
-                cond = {"if": {"not": if_cond_it}, "then": schema_then_it, "else": schema_else_it}
+                cond = {
+                    "if": {"not": if_cond_it},
+                    "then": schema_then_it,
+                    "else": schema_else_it,
+                }
 
             if not innermost_array_prop:
                 return cond
@@ -664,7 +732,8 @@ class JSONSchemaGenerator:
                 if \s+ (?P<paren>\()? (?P<cond>\S+ (?:\s+ \S+)*) (?(paren)\)|) \s*; \s*
                 otherwise (?:,?) \s+ 0\.\. \s* (?P<otherwise_to>\d+)$""",
             cardinality,
-            re.X)
+            re.X,
+        )
 
         # TODO correctly parse conditionals with top-level OR
         # e.g. 0..1, if (Resource.classification.type == (\"Study\" OR \"Substudy/Data collection event\") AND Resource.resourceDesign.primaryDesign == \"Non-interventional\") OR Resource.classification.type == (\"Registry\" OR \"Secondary data source\"); otherwise 0..0
@@ -678,37 +747,52 @@ class JSONSchemaGenerator:
         if_cond = {"properties": {}, "not": {}}
 
         for term in and_terms:
-            conds = re.finditer(r"""(?:^|\s+ OR \s+) (?P<lhs>\w+(?:\.\w+)*)\s* (?P<op>==|!=) \s*
+            conds = re.finditer(
+                r"""(?:^|\s+ OR \s+) (?P<lhs>\w+(?:\.\w+)*)\s* (?P<op>==|!=) \s*
                                     (?P<paren>\()?
                                         (?P<rhs>(?:\"[^\"]+\"|Null|true|false) (?:\s+ OR \s+ \"[^\"]+\")*)
-                                    (?(paren)\)|)""", term, flags=re.X)
+                                    (?(paren)\)|)""",
+                term,
+                flags=re.X,
+            )
             for cond in conds:
                 cond_field_lhs = cond.group("lhs")
                 cond_field_op = cond.group("op")
-                cond_fields_rhs = list(map(lambda x: x.replace("\"", ""), cond.group("rhs").split(" OR ")))
+                cond_fields_rhs = list(
+                    map(lambda x: x.replace('"', ""), cond.group("rhs").split(" OR "))
+                )
 
                 if cond_fields_rhs == ["Null"]:
                     if_cond_props = False
                 else:
-                    if (cond_fields_rhs in [["Yes"], ["No"], ["true"], ["false"]]) and self._get_prop(cond_field_lhs)["type"] == "boolean":
+                    if (
+                        cond_fields_rhs in [["Yes"], ["No"], ["true"], ["false"]]
+                    ) and self._get_prop(cond_field_lhs)["type"] == "boolean":
                         if cond_fields_rhs in [["Yes"], ["true"]]:
                             cond_fields_rhs = [True]
                         else:
                             cond_fields_rhs = [False]
                     if_cond_props = {"enum": cond_fields_rhs}
 
-                if_cond = _merge_dicts(if_cond,
-                                       _create_subschema(cond_field_lhs,
-                                                         if_cond_props,
-                                                         # mark property as required if the condition says the property should match an enum
-                                                         # (if we did not do this, the condition would also match if the property is not present)
-                                                         required=type(if_cond_props) is dict and "enum" in if_cond_props,
-                                                         for_if_condition=True,
-                                                         invert=(cond_field_op == "!=")
-                                                         )
-                                       )
+                if_cond = _merge_dicts(
+                    if_cond,
+                    _create_subschema(
+                        cond_field_lhs,
+                        if_cond_props,
+                        # mark property as required if the condition says the property should match an enum
+                        # (if we did not do this, the condition would also match if the property is not present)
+                        required=type(if_cond_props) is dict
+                        and "enum" in if_cond_props,
+                        for_if_condition=True,
+                        invert=(cond_field_op == "!="),
+                    ),
+                )
 
-        if otherwise_to == 0 and len(if_cond["properties"].keys()) > 0 or len(if_cond["not"].keys()) > 0:
+        if (
+            otherwise_to == 0
+            and len(if_cond["properties"].keys()) > 0
+            or len(if_cond["not"].keys()) > 0
+        ):
             # Property itself is conditional
             schema_then = _create_subschema(prop_name, prop, cardinality_from == 1)
             schema_else = _create_subschema(prop_name, False)
@@ -730,7 +814,10 @@ class JSONSchemaGenerator:
 
     def from_csv(self, df, parse_conditions=True):
         def _get_prop_entity_name(row_values):
-            if row_values["data_type"] == "BackboneElement" and not "." in row_values["item"]:
+            if (
+                row_values["data_type"] == "BackboneElement"
+                and "." not in row_values["item"]
+            ):
                 return None
             return ".".join(row_values["item"].split(".")[:-1])
 
@@ -741,8 +828,16 @@ class JSONSchemaGenerator:
             schema = {
                 "title": row_values["display_name"],
                 "description": row_values["description"],
-                **({"example": row_values["input_example"]} if row_values["input_example"] != "" else {}),
-                **({"input_help": row_values["short_input_help"]} if row_values["short_input_help"] != "" else {}),
+                **(
+                    {"example": row_values["input_example"]}
+                    if row_values["input_example"] != ""
+                    else {}
+                ),
+                **(
+                    {"input_help": row_values["short_input_help"]}
+                    if row_values["short_input_help"] != ""
+                    else {}
+                ),
             }
 
             if row_values["data_type"] == "BackboneElement":
@@ -755,7 +850,7 @@ class JSONSchemaGenerator:
                         "type": "object",
                         "properties": {},
                         "additionalProperties": False,
-                        "required": []
+                        "required": [],
                     }
                 elif re.match("^(0|1)..1", row_values["cardinality"]):
                     schema["type"] = "object"
@@ -765,19 +860,36 @@ class JSONSchemaGenerator:
                 else:
                     raise UnsupportedCardinalityError(row_values["cardinality"])
 
-            elif row_values["data_type"] in ["CodeableConcept", "integer", "decimal", "boolean", "string", "uri", "url",
-                                             "date"]:
+            elif row_values["data_type"] in [
+                "CodeableConcept",
+                "integer",
+                "decimal",
+                "boolean",
+                "string",
+                "uri",
+                "url",
+                "date",
+            ]:
                 subschema = {}
 
                 if row_values["data_type"] == "CodeableConcept":
-                    if row_values["allowed_values"].replace(" ", "_") in self.schema["$defs"].keys():
-                        subschema["$ref"] = "#/$defs/" + row_values["allowed_values"].replace(" ", "_")
+                    if (
+                        row_values["allowed_values"].replace(" ", "_")
+                        in self.schema["$defs"].keys()
+                    ):
+                        subschema["$ref"] = "#/$defs/" + row_values[
+                            "allowed_values"
+                        ].replace(" ", "_")
                     else:
                         subschema["type"] = "string"
                         allowed_values = row_values["allowed_values"].split("\n")
                         if len(allowed_values) > 1:
                             subschema["enum"] = list(
-                                map(lambda x: re.sub(r"\s+", " ", x.strip()), allowed_values))
+                                map(
+                                    lambda x: re.sub(r"\s+", " ", x.strip()),
+                                    allowed_values,
+                                )
+                            )
                 elif row_values["data_type"] == "integer":
                     subschema["type"] = "integer"
                 elif row_values["data_type"] == "decimal":
@@ -818,9 +930,20 @@ class JSONSchemaGenerator:
             row_values = df.iloc[row_number]
             row_values = row_values.astype(str).str.strip()
 
-            if row_values["data_type"] not in ["BackboneElement", "CodeableConcept", "integer", "decimal", "boolean",
-                                               "string", "uri", "url", "date"]:
-                print_error_message(row_number, None, 'Unhandled type "%s"' % row_values["data_type"])
+            if row_values["data_type"] not in [
+                "BackboneElement",
+                "CodeableConcept",
+                "integer",
+                "decimal",
+                "boolean",
+                "string",
+                "uri",
+                "url",
+                "date",
+            ]:
+                print_error_message(
+                    row_number, None, 'Unhandled type "%s"' % row_values["data_type"]
+                )
                 continue
 
             prop_entity_name = _get_prop_entity_name(row_values)
@@ -837,14 +960,19 @@ class JSONSchemaGenerator:
 
             required = False
             if row_values["cardinality"].startswith("1..") and not re.match(
-                    r'^1..(\d+|\*),\s*if\s+\S+(\s+\S+)*\s*;\s*otherwise(,?)\s+0\.\.\s*\d+$',
-                    row_values["cardinality"]):
+                r"^1..(\d+|\*),\s*if\s+\S+(\s+\S+)*\s*;\s*otherwise(,?)\s+0\.\.\s*\d+$",
+                row_values["cardinality"],
+            ):
                 required = True
 
-            cardinality_multiple = re.match(r"^(\d+)\.\.([2-9]|[1-9]\d+|\*)", row_values["cardinality"])
+            cardinality_multiple = re.match(
+                r"^(\d+)\.\.([2-9]|[1-9]\d+|\*)", row_values["cardinality"]
+            )
 
             try:
-                prop_schema = _build_prop_schema(row_values, required, cardinality_multiple)
+                prop_schema = _build_prop_schema(
+                    row_values, required, cardinality_multiple
+                )
             except UnsupportedCardinalityError as e:
                 print_error_message(row_number, prop_name, e)
                 row_number += 1
@@ -854,19 +982,29 @@ class JSONSchemaGenerator:
 
             try:
                 if parse_conditions:
-                    cond_added = self._parse_conditions_from_cardinality(row_values["cardinality"], prop_name, prop_schema)
+                    cond_added = self._parse_conditions_from_cardinality(
+                        row_values["cardinality"], prop_name, prop_schema
+                    )
                     if cond_added:
                         prop_schema = True
 
-                self._add_prop(prop_entity_name, prop_entity, prop_name.split(".")[-1], prop_schema, required)
+                self._add_prop(
+                    prop_entity_name,
+                    prop_entity,
+                    prop_name.split(".")[-1],
+                    prop_schema,
+                    required,
+                )
             except (
-                    EntityUnknownError,
-                    EntityHasWrongTypeError,
-                    UnsupportedConditionOpError
+                EntityUnknownError,
+                EntityHasWrongTypeError,
+                UnsupportedConditionOpError,
             ) as e:
                 if prop_name not in failed_rows:
                     # Add again to be retried after all other rows have been processed
-                    df = pandas.concat([df, pandas.DataFrame([row_values])], ignore_index=True)
+                    df = pandas.concat(
+                        [df, pandas.DataFrame([row_values])], ignore_index=True
+                    )
                     failed_rows[prop_name] = row_number
                 else:
                     # Row fails again during retry
@@ -877,7 +1015,9 @@ class JSONSchemaGenerator:
         # If there is only a single property at the top level, collapse it
         if len(self.schema["properties"].keys()) == 1:
             single_top_level_prop_name = list(self.schema["properties"].keys())[0]
-            single_top_level_prop = self.schema["properties"][single_top_level_prop_name]
+            single_top_level_prop = self.schema["properties"][
+                single_top_level_prop_name
+            ]
             self.schema = {key: init_schema()[key] for key in ["$schema", "$defs"]}
             self.schema.update(single_top_level_prop)
 
@@ -888,13 +1028,25 @@ class JSONSchemaGenerator:
                         if "not" in cond[key]:
                             not_temp = cond[key]["not"]
 
-                        if "properties" in cond[key] and single_top_level_prop_name in cond[key]["properties"]:
-                            cond[key] = cond[key]["properties"][single_top_level_prop_name]
+                        if (
+                            "properties" in cond[key]
+                            and single_top_level_prop_name in cond[key]["properties"]
+                        ):
+                            cond[key] = cond[key]["properties"][
+                                single_top_level_prop_name
+                            ]
 
-                        if not_temp and single_top_level_prop_name in not_temp["properties"]:
-                            cond[key]["not"] = not_temp["properties"][single_top_level_prop_name]
+                        if (
+                            not_temp
+                            and single_top_level_prop_name in not_temp["properties"]
+                        ):
+                            cond[key]["not"] = not_temp["properties"][
+                                single_top_level_prop_name
+                            ]
                     else:
-                        self.conditions[i] = cond["properties"][single_top_level_prop_name]
+                        self.conditions[i] = cond["properties"][
+                            single_top_level_prop_name
+                        ]
                         break
 
         # If there are conditional subschemas, add them to "allOf"
@@ -912,44 +1064,77 @@ class JSONSchemaGenerator:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Converts metadata schema CSV to JSON Schema file.")
+    parser = argparse.ArgumentParser(
+        description="Converts metadata schema CSV to JSON Schema file."
+    )
     parser.add_argument("csv_file", help="path to CSV file")
-    parser.add_argument("-c", "--no-conditions", dest="parse_conditions", action="store_false", help="don't parse conditions from cardinalities")
-    parser.add_argument("-p", "--postprocess", dest="postprocess", help="path to custom python script for postprocessing")
+    parser.add_argument(
+        "-c",
+        "--no-conditions",
+        dest="parse_conditions",
+        action="store_false",
+        help="don't parse conditions from cardinalities",
+    )
+    parser.add_argument(
+        "-p",
+        "--postprocess",
+        dest="postprocess",
+        help="path to custom python script for postprocessing",
+    )
     args = parser.parse_args()
 
     df = pandas.read_csv(args.csv_file, sep=";")
-    df = df[["Item", "Data Type", "Cardinality",
-             "Allowed Values",
-             "Data element heading || Short name to display (display_name)",
-             "Data element description (description)",
-             "Data element additional information - general information (additional_information)",
-             "Data element additional information - short input help (short_input_help)",
-             "Data element additional information - input example (input_example)",
-             ]]
-    df.columns = ["item", "data_type", "cardinality", "allowed_values",
-                  "display_name", "description", "additional_information", "short_input_help", "input_example"]
+    df = df[
+        [
+            "Item",
+            "Data Type",
+            "Cardinality",
+            "Allowed Values",
+            "Data element heading || Short name to display (display_name)",
+            "Data element description (description)",
+            "Data element additional information - general information (additional_information)",
+            "Data element additional information - short input help (short_input_help)",
+            "Data element additional information - input example (input_example)",
+        ]
+    ]
+    df.columns = [
+        "item",
+        "data_type",
+        "cardinality",
+        "allowed_values",
+        "display_name",
+        "description",
+        "additional_information",
+        "short_input_help",
+        "input_example",
+    ]
     df.fillna("", inplace=True)
     cols = [c for c in df.columns if c not in ["allowed_values"]]
     df[cols] = df[cols].replace(r"\s+", " ", regex=True)
 
     # Rename properties so that Design block is child of Resource
     columns_containing_prop_names = ["item", "cardinality"]
-    df[columns_containing_prop_names] = df[columns_containing_prop_names].replace({
-        r"^Design": "Resource.design",
-        r"\sDesign": " Resource.design",
-        r"\(Design": "(Resource.design",
-    }, regex=True)
+    df[columns_containing_prop_names] = df[columns_containing_prop_names].replace(
+        {
+            r"^Design": "Resource.design",
+            r"\sDesign": " Resource.design",
+            r"\(Design": "(Resource.design",
+        },
+        regex=True,
+    )
 
     # Replace single quotes by double quotes within conditional cardinalities
-    df["cardinality"] = df["cardinality"].replace(r"'", "\"", regex=True)
+    df["cardinality"] = df["cardinality"].replace(r"'", '"', regex=True)
 
     out_file_name = os.path.splitext(os.path.basename(args.csv_file))[0] + ".json"
     schema = JSONSchemaGenerator().from_csv(df, args.parse_conditions)
 
     if args.postprocess:
         from importlib.machinery import SourceFileLoader
-        postprocess_module = SourceFileLoader("postprocess", args.postprocess).load_module()
+
+        postprocess_module = SourceFileLoader(
+            "postprocess", args.postprocess
+        ).load_module()
         schema = postprocess_module.postprocess(schema)
 
     with open(out_file_name, "w", encoding="utf-8") as f:
