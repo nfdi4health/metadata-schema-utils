@@ -1,0 +1,608 @@
+{
+  "id": "2.16.840.1.113883.3.1937.777.64.1.3",
+  "shortName": "nfdi4health_resource",
+  "defaultLanguage": "en-US",
+  "versionLabel": "4.0",
+  "concept": [
+    {
+      "shortName": "diet_assessment",
+      "type": "group",
+      "minimumMultiplicity": "0",
+      "maximumMultiplicity": "*",
+      "property": [
+        {
+          "name": "DietAssessment"
+        }
+      ],
+      "comment": [
+        {
+          "language": "en-US",
+          "#text": "<p><strong>Cardinality:</strong> 1..*, if Resource.nutritionalData == 'Yes'; otherwise 0.. 0</p>"
+        },
+        {
+          "language": "en-US",
+          "#text": "<p><strong>Cardinality:</strong> 1..*, if Resource.nutritionalData == 'True'; otherwise 0.. 0</p>"
+        }
+      ],
+      "concept": [
+        {
+          "shortName": "instrument",
+          "type": "item",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "DietAssessment.instrument"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "code",
+              "conceptList": [
+                {
+                  "concept": [
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Food frequency questionnaire (FFQ)"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Diet history"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "24-h dietary recall"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Food record"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Screener"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Other"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "ffq_items_number",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "DietAssessment.ffqItemsNumber"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if DietAssessment.instrument == 'Food frequency questionnaire (FFQ)'; otherwise 0.. 0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if DietAssessment.instrument == 'C94817'; otherwise 0.. 0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Data type in Excel version:</strong> integer</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "quantity"
+            }
+          ]
+        },
+        {
+          "shortName": "mode",
+          "type": "item",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "*",
+          "property": [
+            {
+              "name": "DietAssessment.mode"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..*</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "code",
+              "conceptList": [
+                {
+                  "concept": [
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Proxy-administered"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Self-administered"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Face-to-face interview"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Telephone interview"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Other"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "device",
+          "type": "item",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "*",
+          "property": [
+            {
+              "name": "DietAssessment.device"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..*</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "code",
+              "conceptList": [
+                {
+                  "concept": [
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Paper-based"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Online questionnaire"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "App-based"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Other"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "portion_size_estimation",
+          "type": "item",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "*",
+          "property": [
+            {
+              "name": "DietAssessment.portionSizeEstimation"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..*</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "code",
+              "conceptList": [
+                {
+                  "concept": [
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Described portion sizes"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Picture book/visual aids"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Weighing"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Volume measures"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "None"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "reference_period",
+          "type": "group",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "DietAssessment.referencePeriod"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "unit",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "property": [
+                {
+                  "name": "DietAssessment.referencePeriod.unit"
+                }
+              ],
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Days"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Weeks"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Months"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Years"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "number",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "property": [
+                {
+                  "name": "DietAssessment.referencePeriod.number"
+                }
+              ],
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Data type in Excel version:</strong> integer</p>"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "quantity"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "repeat",
+          "type": "item",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "DietAssessment.repeat"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "shortName": "repeat_frequency",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "DietAssessment.repeatFrequency"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if DietAssessment.repeat == 'Yes'; otherwise 0.. 0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if DietAssessment.repeat == 'True'; otherwise 0.. 0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Data type in Excel version:</strong> integer</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "quantity"
+            }
+          ]
+        },
+        {
+          "shortName": "validity",
+          "type": "item",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "DietAssessment.validity"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "shortName": "validity_reference",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "DietAssessment.validityReference"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if DietAssessment.validity == 'Yes'; otherwise 0.. 0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if DietAssessment.validity == 'True'; otherwise 0.. 0</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "shortName": "reliability",
+          "type": "item",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "DietAssessment.reliability"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "shortName": "reliability_reference",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "DietAssessment.reliabilityReference"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if DietAssessment.reliability == 'Yes'; otherwise 0.. 0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if DietAssessment.reliability == 'True'; otherwise 0.. 0</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "shortName": "dietary_supplements",
+          "type": "item",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "DietAssessment.dietarySupplements"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "boolean"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

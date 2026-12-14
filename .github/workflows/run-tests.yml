@@ -14,6 +14,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-      - working-directory: ./csv_to_json_schema
-        run: pip install -r requirements.txt
+      - working-directory: ./art_decor_to_json_schema
+        run: pip install -r requirements.txt -r ../schema_to_i18n_json/requirements.txt
       - run: pytest

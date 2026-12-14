@@ -1,0 +1,3910 @@
+{
+  "id": "2.16.840.1.113883.3.1937.777.64.1.2",
+  "shortName": "nfdi4health_resource",
+  "defaultLanguage": "en-US",
+  "versionLabel": "4.0",
+  "concept": [
+    {
+      "shortName": "resource",
+      "type": "group",
+      "minimumMultiplicity": "1",
+      "maximumMultiplicity": "1",
+      "comment": [
+        {
+          "language": "en-US",
+          "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+        }
+      ],
+      "property": [
+        {
+          "name": "Resource"
+        }
+      ],
+      "concept": [
+        {
+          "shortName": "identifier",
+          "type": "item",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.identifier"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "shortName": "classification",
+          "type": "group",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.classification"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "type",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.classification.type"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Study"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Substudy"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Data collection event"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Dataset"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Study protocol"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Data dictionary"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Informed consent form"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Patient information sheet"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Manual of operations (SOPs)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Statistical analysis plan"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Data management plan"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Case report form"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Code book"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Questionnaire"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Interview scheme and themes"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Observation guide"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Discussion guide"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Participant tasks"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other data collection instrument"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other study document"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Registry"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Secondary data source"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Biobank"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Harmonisation project"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Harmonisation rules"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "type_general",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type != ('Study' OR 'Substudy' OR 'Data collection event' OR 'Dataset' OR 'Registry' OR 'Secondary data source'); otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type != ('C63536' OR 'C198230' OR 'C103159' OR 'C47824' OR 'C61393' OR '178'); otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.classification.typeGeneral"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Audiovisual"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Book"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Book chapter"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Collection"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Computational notebook"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Conference paper"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Conference proceeding"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Data paper"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Dataset"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Dissertation"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Event"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Image"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Interactive resource"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Journal"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Journal article"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Model"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Output management plan"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Peer review"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Physical object"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Preprint"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Report"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Service"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Software"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Sound"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Standard"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Text"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Workflow"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "titles",
+          "type": "group",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality: </strong>1..*</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.titles"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "text",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.titles.text"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "language",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.titles.language"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Language names from the ISO 639-1 list"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "acronyms",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.acronyms"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "text",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.acronyms.text"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "language",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.acronyms.language"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Language names from the ISO 639-1 list"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "descriptions",
+          "type": "group",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..*</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.descriptions"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "text",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.descriptions.text"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "language",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.descriptions.language"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Language names from the ISO 639-1 list"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "keywords",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.keywords"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "label",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.keywords.label"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "SARS-CoV-2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "code",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Data type in Excel version:</strong> uri</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.keywords.code"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "http://id.nlm.nih.gov/mesh/D000086402"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "languages",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.languages"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "code",
+              "conceptList": [
+                {
+                  "concept": [
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Language names from the ISO 639-1 list"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "webpage",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1 </p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Data type in Excel version:</strong> url</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.webpage"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "shortName": "non_study_details",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type != ('Study' OR 'Substudy' OR 'Data collection event' OR 'Registry' OR 'Secondary data source' OR 'Harmonisation project'); otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type != ('C63536' OR 'C198230' OR 'C103159'<strong> </strong>OR 'C61393' OR '178' OR '201'); otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.nonStudyDetails"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "version",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.nonStudyDetails.version"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "format",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.nonStudyDetails.format"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "PDF"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "use_rights",
+              "type": "group",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.nonStudyDetails.useRights"
+                }
+              ],
+              "concept": [
+                {
+                  "shortName": "label",
+                  "type": "item",
+                  "minimumMultiplicity": "1",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Resource.nonStudyDetails.useRights.label"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "code",
+                      "conceptList": [
+                        {
+                          "concept": [
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "CC0 1.0 (Creative Commons Zero v1.0 Universal)"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "CC BY 4.0 (Creative Commons Attribution 4.0 International)"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "CC BY-NC 4.0 (Creative Commons Attribution Non Commercial 4.0 International)"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "CC BY-SA 4.0 (Creative Commons Attribution Share Alike 4.0 International)"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "CC BY-NC-SA 4.0 (Creative Commons Attribution Non Commercial Share Alike 4.0 International)"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "All rights reserved"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Other"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Not applicable"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Unknown"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Not assigned"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "shortName": "link",
+                  "type": "item",
+                  "minimumMultiplicity": "0",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.nonStudyDetails.useRights.label == 'Other'; otherwise 0..0</p>"
+                    },
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.nonStudyDetails.useRights.label == '74964007'; otherwise 0..0</p>"
+                    },
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Data type in Excel version:</strong> url</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Resource.nonStudyDetails.useRights.link"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "shortName": "confirmations",
+                  "type": "group",
+                  "minimumMultiplicity": "0",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.nonStudyDetails.useRights.label != ('All rights reserved' OR 'Other' OR 'Not applicable' OR 'Unknown' OR 'Not assigned'); otherwise 0..0</p>"
+                    },
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.nonStudyDetails.useRights.label != ('013' OR '74964007' OR '385432009' OR '261665006' OR '180'); otherwise 0..0</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Resource.nonStudyDetails.useRights.confirmations"
+                    }
+                  ],
+                  "concept": [
+                    {
+                      "shortName": "authority",
+                      "type": "item",
+                      "minimumMultiplicity": "1",
+                      "maximumMultiplicity": "1",
+                      "comment": [
+                        {
+                          "language": "en-US",
+                          "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                        }
+                      ],
+                      "property": [
+                        {
+                          "name": "Resource.nonStudyDetails.useRights.confirmations.authority"
+                        }
+                      ],
+                      "valueDomain": [
+                        {
+                          "type": "boolean"
+                        }
+                      ]
+                    },
+                    {
+                      "shortName": "terms",
+                      "type": "item",
+                      "minimumMultiplicity": "1",
+                      "maximumMultiplicity": "1",
+                      "comment": [
+                        {
+                          "language": "en-US",
+                          "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                        }
+                      ],
+                      "property": [
+                        {
+                          "name": "Resource.nonStudyDetails.useRights.confirmations.terms"
+                        }
+                      ],
+                      "valueDomain": [
+                        {
+                          "type": "boolean"
+                        }
+                      ]
+                    },
+                    {
+                      "shortName": "irrevocability",
+                      "type": "item",
+                      "minimumMultiplicity": "1",
+                      "maximumMultiplicity": "1",
+                      "comment": [
+                        {
+                          "language": "en-US",
+                          "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                        }
+                      ],
+                      "property": [
+                        {
+                          "name": "Resource.nonStudyDetails.useRights.confirmations.irrevocability"
+                        }
+                      ],
+                      "valueDomain": [
+                        {
+                          "type": "boolean"
+                        }
+                      ]
+                    },
+                    {
+                      "shortName": "support_by_licensing",
+                      "type": "item",
+                      "minimumMultiplicity": "1",
+                      "maximumMultiplicity": "1",
+                      "comment": [
+                        {
+                          "language": "en-US",
+                          "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                        }
+                      ],
+                      "property": [
+                        {
+                          "name": "Resource.nonStudyDetails.useRights.confirmations.supportByLicensing"
+                        }
+                      ],
+                      "valueDomain": [
+                        {
+                          "type": "boolean"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "shortName": "description",
+                  "type": "item",
+                  "minimumMultiplicity": "0",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Resource.nonStudyDetails.useRights.description"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "contributors",
+          "type": "group",
+          "minimumMultiplicity": "2",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 2..*, containing at least one (Resource.contributors.organisational.type == 'Contact' OR Resource.contributors.personal.type == 'Contact') AND containing at least one (Resource.contributors.organisational.type == 'Creator/Author' OR Resource.contributors.personal.type ==\n                            'Creator/Author')</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.contributors"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "name_type",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.contributors.nameType"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Organisational"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Personal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "organisational",
+              "type": "group",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.contributors.nameType == 'Organisational'; otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.contributors.nameType == '385437003'; otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.contributors.organisational"
+                }
+              ],
+              "concept": [
+                {
+                  "shortName": "type",
+                  "type": "item",
+                  "minimumMultiplicity": "1",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Resource.contributors.organisational.type"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "code",
+                      "conceptList": [
+                        {
+                          "concept": [
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Contact"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Creator/Author"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Funder (public)"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Funder (private)"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Sponsor (primary)"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Sponsor (secondary)"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Sponsor-Investigator"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Research group"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Data collector"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Data curator"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Data manager"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Distributor"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Hosting institution"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Producer"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Publisher"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Registration agency"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Registration authority"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Rights holder"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Supervisor"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Other"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "shortName": "funding_ids",
+                  "type": "item",
+                  "minimumMultiplicity": "0",
+                  "maximumMultiplicity": "*",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.contributors.organisational.type == ('Funder (public)' OR 'Funder (private)'); otherwise 0..0</p>"
+                    },
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.contributors.organisational.type == ('046' OR '047'); otherwise 0..0</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Resource.contributors.organisational.fundingIds"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "shortName": "name",
+                  "type": "item",
+                  "minimumMultiplicity": "1",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Resource.contributors.organisational.name"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "personal",
+              "type": "group",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.contributors.nameType == 'Personal'; otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.contributors.nameType == '125676002'; otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.contributors.personal"
+                }
+              ],
+              "concept": [
+                {
+                  "shortName": "type",
+                  "type": "item",
+                  "minimumMultiplicity": "1",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Resource.contributors.personal.type"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "code",
+                      "conceptList": [
+                        {
+                          "concept": [
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Contact"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Principal investigator"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Creator/Author"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Sponsor (primary)"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Sponsor (secondary)"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Sponsor-Investigator"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Data collector"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Data curator"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Data manager"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Editor"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Producer"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Project leader"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Project manager"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Project member"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Related person"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Researcher"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Rights holder"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Supervisor"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Work package leader"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Other"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "shortName": "given_name",
+                  "type": "item",
+                  "minimumMultiplicity": "1",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Resource.contributors.personal.givenName"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "shortName": "family_name",
+                  "type": "item",
+                  "minimumMultiplicity": "1",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Resource.contributors.personal.familyName"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "shortName": "identifiers",
+                  "type": "group",
+                  "minimumMultiplicity": "0",
+                  "maximumMultiplicity": "*",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Resource.contributors.personal.identifiers"
+                    }
+                  ],
+                  "concept": [
+                    {
+                      "shortName": "identifier",
+                      "type": "item",
+                      "minimumMultiplicity": "1",
+                      "maximumMultiplicity": "1",
+                      "comment": [
+                        {
+                          "language": "en-US",
+                          "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                        }
+                      ],
+                      "property": [
+                        {
+                          "name": "Resource.contributors.personal.identifiers.identifier"
+                        }
+                      ],
+                      "valueDomain": [
+                        {
+                          "type": "string",
+                          "example": [
+                            {
+                              "type": "neutral",
+                              "#text": "0000-0003-1379-7023"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "shortName": "scheme",
+                      "type": "item",
+                      "minimumMultiplicity": "1",
+                      "maximumMultiplicity": "1",
+                      "comment": [
+                        {
+                          "language": "en-US",
+                          "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                        }
+                      ],
+                      "property": [
+                        {
+                          "name": "Resource.contributors.personal.identifiers.scheme"
+                        }
+                      ],
+                      "valueDomain": [
+                        {
+                          "type": "code",
+                          "example": [
+                            {
+                              "type": "neutral",
+                              "#text": "ORCID"
+                            }
+                          ],
+                          "conceptList": [
+                            {
+                              "concept": [
+                                {
+                                  "name": [
+                                    {
+                                      "language": "en-US",
+                                      "#text": "ORCID"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": [
+                                    {
+                                      "language": "en-US",
+                                      "#text": "ISNI"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "email",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1, if (Resource.contributors.organisational.type == 'Contact' OR Resource.contributors.personal.type == 'Contact'); otherwise 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.contributors.email"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "phone",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.contributors.phone"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "+49 (0)153 1112233"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "affiliations",
+              "type": "group",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "*",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.contributors.affiliations"
+                }
+              ],
+              "concept": [
+                {
+                  "shortName": "name",
+                  "type": "item",
+                  "minimumMultiplicity": "1",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Resource.contributors.affiliations.name"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "shortName": "address",
+                  "type": "item",
+                  "minimumMultiplicity": "0",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Resource.contributors.affiliations.address"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "string",
+                      "example": [
+                        {
+                          "type": "neutral",
+                          "#text": "Gleueler Straße 60, 50931, Cologne, Germany"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "shortName": "webpage",
+                  "type": "item",
+                  "minimumMultiplicity": "0",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                    },
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Data type in Excel version:</strong> url</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Resource.contributors.affiliations.webpage"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "shortName": "identifiers",
+                  "type": "group",
+                  "minimumMultiplicity": "0",
+                  "maximumMultiplicity": "*",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Resource.contributors.affiliations.identifiers"
+                    }
+                  ],
+                  "concept": [
+                    {
+                      "shortName": "identifier",
+                      "type": "item",
+                      "minimumMultiplicity": "1",
+                      "maximumMultiplicity": "1",
+                      "comment": [
+                        {
+                          "language": "en-US",
+                          "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                        }
+                      ],
+                      "property": [
+                        {
+                          "name": "Resource.contributors.affiliations.identifiers.identifier"
+                        }
+                      ],
+                      "valueDomain": [
+                        {
+                          "type": "string",
+                          "example": [
+                            {
+                              "type": "neutral",
+                              "#text": "0259fwx54"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "shortName": "scheme",
+                      "type": "item",
+                      "minimumMultiplicity": "1",
+                      "maximumMultiplicity": "1",
+                      "comment": [
+                        {
+                          "language": "en-US",
+                          "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                        }
+                      ],
+                      "property": [
+                        {
+                          "name": "Resource.contributors.affiliations.identifiers.scheme"
+                        }
+                      ],
+                      "valueDomain": [
+                        {
+                          "type": "code",
+                          "example": [
+                            {
+                              "type": "neutral",
+                              "#text": "ROR"
+                            }
+                          ],
+                          "conceptList": [
+                            {
+                              "concept": [
+                                {
+                                  "name": [
+                                    {
+                                      "language": "en-US",
+                                      "#text": "ROR"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": [
+                                    {
+                                      "language": "en-US",
+                                      "#text": "GRID"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": [
+                                    {
+                                      "language": "en-US",
+                                      "#text": "ISNI"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "ids_alternative",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.idsAlternative"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "scheme",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.idsAlternative.scheme"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "DRKS"
+                    }
+                  ],
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "DRKS"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "NCT (ClinicalTrials.gov)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "ISRCTN"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "CTIS"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "EudraCT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "EUDAMED"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "UTN"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "KonsortSWD"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "MDM Portal"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "identifier",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.idsAlternative.identifier"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "ISRCTN91495258"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "ids",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.ids"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "identifier",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.ids.identifier"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "10.4126/FRL01-006431467"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "scheme",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.ids.scheme"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "DOI"
+                    }
+                  ],
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "DOI"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "URL"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "arXiv"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "EAN13"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "EISSN"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Handle"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "ISBN"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "ISSN"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "ISTC"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "LISSN"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "LSID"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "PMID"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "PURL"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "URN"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "w3id"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "relation_type",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.ids.relationType"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "A is part of B"
+                    }
+                  ],
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is cited by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A cites B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is supplement to B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is supplemented by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is continued by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A continues B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is described by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A describes B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A has metadata B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is metadata for B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A has version B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is version of B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is new version of B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is previous version of B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is part of B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A has part B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is referenced by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A references B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is documented by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A documents B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is compiled by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A compiles B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is variant form of B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is original form of B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is identical to B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is reviewed by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A reviews B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is derived from B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is source of B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is required by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A requires B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is obsoleted by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A obsoletes B"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "type_general",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.ids.typeGeneral"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "Text"
+                    }
+                  ],
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Audiovisual"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Book"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Book chapter"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Collection"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Computational notebook"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Conference paper"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Conference proceeding"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Data paper"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Dataset"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Dissertation"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Event"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Image"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Interactive resource"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Journal"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Journal article"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Model"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Output management plan"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Peer review"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Physical object"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Preprint"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Report"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Service"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Software"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Sound"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Standard"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Text"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Workflow"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "ids_nfdi4health",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.idsNfdi4health"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "identifier",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.idsNfdi4health.identifier"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "39"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "relation_type",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.idsNfdi4health.relationType"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is part of B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A has part B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is supplement to B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is supplemented by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is continued by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A continues B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is described by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A describes B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A has version B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is version of B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is new version of B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is previous version of B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is variant form of B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is original form of B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is identical to B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is derived from B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is source of B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is obsoleted by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A obsoletes B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is cited by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A cites B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A has metadata B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is metadata for B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is referenced by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A references B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is documented by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A documents B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is compiled by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A compiles B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is reviewed by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A reviews B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A is required by B"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "A requires B"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "nutritional_data",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event') AND Resource.provenance.dataSource == ('Manually collected' OR 'Automatically uploaded: Health Study Hub API'); otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type == ('C63536' OR 'C198230' OR 'C103159') AND Resource.provenance.dataSource == ('06' OR '07'); otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.nutritionalData"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "shortName": "chronic_diseases",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality: </strong>0..1, if Resource.provenance.dataSource == ('Manually collected' OR 'Automatically uploaded: Health Study Hub API'); otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality: </strong>0..1, if Resource.provenance.dataSource == ('06' OR '07); otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.chronicDiseases"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "shortName": "harmonised_data_dictionary",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.type.classification == 'Data dictionary'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type == '009'; otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.harmonisedDataDictionary"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "shortName": "provenance",
+          "type": "group",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Resource.provenance"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "data_source",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Automatically uploaded: ClinicalTrials.gov"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Automatically uploaded: DRKS"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Automatically uploaded: CTIS"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Automatically uploaded: ICTRP"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Automatically uploaded: MDM Portal"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Automatically uploaded: Health Study Hub API"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Automatically uploaded: Other"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Manually collected"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "verification_date",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.provenance.verificationDate"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "shortName": "verification_user",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.provenance.verificationUser"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "first_submitted_date",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.provenance.firstSubmittedDate"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "shortName": "first_submitted_user",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.provenance.firstSubmittedUser"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "first_posted_date",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.provenance.firstPostedDate"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "shortName": "first_posted_user",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.provenance.firstPostedUser"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "last_update_submitted_date",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.provenance.lastUpdateSubmittedDate"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "shortName": "last_update_submitted_user",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.provenance.lastUpdateSubmittedUser"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "last_update_posted_date",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.provenance.lastUpdatePostedDate"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "shortName": "last_update_posted_user",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.provenance.lastUpdatePostedUser"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "resource_version",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Resource.provenance.resourceVersion"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

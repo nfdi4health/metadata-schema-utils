@@ -1,0 +1,211 @@
+{
+  "id": "2.16.840.1.113883.3.1937.777.64.1.5",
+  "shortName": "nfdi4health_resource",
+  "defaultLanguage": "en-US",
+  "versionLabel": "4.0",
+  "concept": [
+    {
+      "shortName": "record_linkage",
+      "type": "group",
+      "minimumMultiplicity": "0",
+      "maximumMultiplicity": "1",
+      "property": [
+        {
+          "name": "RecordLinkage"
+        }
+      ],
+      "comment": [
+        {
+          "language": "en-US",
+          "#text": "<p><strong>Cardinality:</strong> 1..1, if Design.dataSharingPlan.recordLinkage == 'Yes'; otherwise 0.. 0</p>"
+        },
+        {
+          "language": "en-US",
+          "#text": "<p><strong>Cardinality:</strong> 1..1, if Design.dataSharingPlan.recordLinkage == 'True'; otherwise 0.. 0</p>"
+        }
+      ],
+      "concept": [
+        {
+          "shortName": "legal_basis",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "RecordLinkage.legalBasis"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "shortName": "legal_basis_details",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "RecordLinkage.legalBasisDetails"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if RecordLinkage.legalBasis == 'Yes'; otherwise 0.. 0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if RecordLinkage.legalBasis == 'True'; otherwise 0.. 0</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "shortName": "informed_consent",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "RecordLinkage.informedConsent"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "shortName": "responsible_institutions",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "property": [
+            {
+              "name": "RecordLinkage.responsibleInstitutions"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "shortName": "additional_costs",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "RecordLinkage.additionalCosts"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "shortName": "identifiers",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "property": [
+            {
+              "name": "RecordLinkage.identifiers"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "shortName": "further_details",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "RecordLinkage.furtherDetails"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "shortName": "example_resources",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "property": [
+            {
+              "name": "RecordLinkage.exampleResources"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

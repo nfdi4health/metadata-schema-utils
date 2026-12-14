@@ -1,0 +1,4908 @@
+{
+  "id": "2.16.840.1.113883.3.1937.777.64.1.2",
+  "shortName": "nfdi4health_resource",
+  "defaultLanguage": "en-US",
+  "versionLabel": "4.0",
+  "concept": [
+    {
+      "shortName": "design",
+      "type": "group",
+      "minimumMultiplicity": "0",
+      "maximumMultiplicity": "1",
+      "comment": [
+        {
+          "language": "en-US",
+          "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event' OR 'Registry' OR 'Secondary data source' OR 'Harmonisation project'); otherwise 0..0</p>"
+        },
+        {
+          "language": "en-US",
+          "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type == ('C63536' OR 'C198230' OR 'C103159' OR 'C61393' OR '178' OR '201'); otherwise 0..0</p>"
+        }
+      ],
+      "property": [
+        {
+          "name": "Design"
+        }
+      ],
+      "concept": [
+        {
+          "shortName": "study_design",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..*, if Resource.classification.type == ('Study' OR 'Substudy'); 0..*, if Resource.classification.type == ('Data collection event' OR 'Registry' OR 'Secondary data source'); otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..*, if Resource.classification.type == ('C63536' OR 'C198230'); 0..*, if Resource.classification.type == ('C103159' OR 'C61393' OR '178'); otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.studyDesign"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "code",
+              "example": [
+                {
+                  "type": "neutral",
+                  "#text": "Interventional research"
+                },
+                {
+                  "type": "neutral",
+                  "#text": "Observational research"
+                },
+                {
+                  "type": "neutral",
+                  "#text": "Comparative study design"
+                },
+                {
+                  "type": "neutral",
+                  "#text": "Non-comparative study design"
+                },
+                {
+                  "type": "neutral",
+                  "#text": "Population-based design"
+                },
+                {
+                  "type": "neutral",
+                  "#text": "Cross sectional data collection"
+                },
+                {
+                  "type": "neutral",
+                  "#text": "Longitudinal data collection"
+                },
+                {
+                  "type": "neutral",
+                  "#text": "Real world data collection"
+                },
+                {
+                  "type": "neutral",
+                  "#text": "Secondary data collection from a registry"
+                },
+                {
+                  "type": "neutral",
+                  "#text": "Multisite data collection"
+                }
+              ],
+              "conceptList": [
+                {
+                  "concept": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "conditions",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type != 'Harmonisation project'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type != '201'; otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.conditions"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "label",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.conditions.label"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "SARS-CoV-2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "classification",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.conditions.classification"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "SNOMED CT"
+                    }
+                  ],
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "MeSH"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "ICD-10"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "MedDRA"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "SNOMED CT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other vocabulary"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Free text"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "ICD-11"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "code",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Data type in Excel version:</strong> uri</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.conditions.code"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "http://snomed.info/id/840533007"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "focus",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type != 'Harmonisation project'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type != '201'; otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.focus"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "label",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.focus.label"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "classification",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.focus.classification"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "SNOMED CT"
+                    }
+                  ],
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "MeSH"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "ICD-10"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "ICD-11"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "MedDRA"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "SNOMED CT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other vocabulary"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Free text"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "code",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Data type in Excel version:</strong> uri</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.focus.code"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "http://snomed.info/id/840533007"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "groups_of_diseases",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type != 'Harmonisation project'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type != '201'; otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.groupsOfDiseases"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "generally",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "*",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..*</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.groupsOfDiseases.generally"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Certain infectious or parasitic diseases (I)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Neoplasms (II)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Diseases of the blood or blood-forming organs and certain disorders involving the immune mechanism (III)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Endocrine, nutritional and metabolic diseases (IV)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Mental and behavioural disorders (V)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Diseases of the nervous system (VI)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Diseases of the eye and adnexa (VII)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Diseases of the ear or mastoid process (VIII)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Diseases of the circulatory system (IX)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Diseases of the respiratory system (X)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Diseases of the digestive system (XI)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Diseases of the skin and subcutaneous tissue (XII)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Diseases of the musculoskeletal system and connective tissue (XIII)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Diseases of the genitourinary system (XIV)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Pregnancy, childbirth or the puerperium (XV)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Certain conditions originating in the perinatal period (XVI)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Congenital malformations, deformations and chromosomal abnormalities (XVII)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified (XVIII)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Injury, poisoning and certain other consequences of external causes (XIX)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "External causes of morbidity or mortality (XX)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Factors influencing health status and contact with health services (XXI)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Not applicable"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Unknown"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "conditions",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "*",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.groupsOfDiseases.conditions"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Lower level ICD-10 (https://icd.who.int/browse10/2019/en), with autocomplete"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "mortality_data",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if (Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event') AND Design.studyDesign == ('Longitudinal data collection' OR 'Cohort design' OR 'Trend design' OR 'Panel design')) OR Resource.classification.type == ('Registry' OR 'Secondary data source');\n                            otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if (Resource.classification.type == ('C63536' OR 'C198230' OR 'C103159') AND Design.studyDesign == ('SEVCO:01028' OR 'NFDI4Health-006' OR 'NFDI4Health-007' OR 'NFDI4Health-008')) OR Resource.classification.type == ('C61393' OR '178'); otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.mortalityData"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "code",
+              "conceptList": [
+                {
+                  "concept": [
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Yes, vital status only (cause of death missing) "
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Yes, with cause of death "
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "No"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "administrative_information",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event' OR 'Harmonisation project'); otherwise 0..1</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type == ('C63536' OR 'C198230' OR 'C103159' OR '201'); otherwise 0..1</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.administrativeInformation"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "ethics_committee_approval",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type != 'Harmonisation project'; otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type != '201'; otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.administrativeInformation.ethicsCommitteeApproval"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Request for approval not yet submitted"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Request for approval submitted, approval pending"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Request for approval submitted, approval granted"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Request for approval submitted, exempt granted"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Request for approval submitted, approval denied"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Approval not required"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Study withdrawn prior to decision on approval"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Unknown status of request approval"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "status",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type != 'Harmonisation project'; otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type != '201'; otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.administrativeInformation.status"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "At the planning stage"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Ongoing (I): Recruitment ongoing, but data collection not yet started"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Ongoing (II): Recruitment and data collection ongoing"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Ongoing (III): Recruitment completed, but data collection ongoing"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Ongoing (IV): Recruitment and data collection completed, but data quality management ongoing"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Suspended: Recruitment, data collection, or data quality management, halted, but potentially will resume"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Terminated: Recruitment, data collection, data and quality management halted prematurely and will not resume"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Completed: Recruitment, data collection, and data quality management completed normally"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "status_when_intervention",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.studyDesign == 'Interventional research' AND Design.administrativeInformation.status == ('At the planning stage' OR 'Ongoing (I): Recruitment ongoing, but data collection not yet started' OR 'Ongoing (II): Recruitment and data collection ongoing' OR 'Ongoing\n                                (III): Recruitment completed, but data collection ongoing' OR 'Ongoing (IV): Recruitment and data collection completed, but data quality management ongoing'); otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.studyDesign == 'SEVCO:01001' AND Design.administrativeInformation.status == ('01' OR '02' OR '03' OR '04' OR '05'); otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.administrativeInformation.statusWhenIntervention"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Intervention ongoing"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Intervention completed, follow-up ongoing"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "stage_stopped",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.administrativeInformation.status == ('Suspended: Recruitment, data collection, or data quality management, halted, but potentially will resume' OR 'Terminated: Recruitment, data collection, data and quality management halted prematurely and will not resume');\n                                otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.administrativeInformation.status == ('06' OR '07'); otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.administrativeInformation.stageStopped"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "At the planning stage"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Ongoing (I): Recruitment ongoing, but data collection not yet started"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Ongoing (II): Recruitment and data collection ongoing"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Ongoing (III): Recruitment completed, but data collection ongoing"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Ongoing (IV): Recruitment and data collection completed, but data quality management ongoing"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "reason_stopped",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.administrativeInformation.status == ('Suspended: Recruitment, data collection, or data quality management, halted, but potentially will resume' OR 'Terminated: Recruitment, data collection, data and quality management halted prematurely and will not resume');\n                                otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.administrativeInformation.status == ('06' OR '07'); otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.administrativeInformation.reasonStopped"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "accrual goal met"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "status_enrolling_by_invitation",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type != 'Harmonisation project'; otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type != '201'; otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.administrativeInformation.statusEnrollingByInvitation"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Yes"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "No"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Not applicable"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "recruitment_status_register",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.provenance.dataSource != ('Manually collected' OR 'Automatically uploaded: Health Study Hub API'); otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.provenance.dataSource != ('06' OR '07'); otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.administrativeInformation.recruitmentStatusRegister"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Not yet recruiting "
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Recruiting"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Enrolling by invitation"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Active, not recruiting"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Completed"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Suspended"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Terminated"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Withdrawn"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "start_date",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.administrativeInformation.startDate"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "shortName": "end_date",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.administrativeInformation.endDate"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "date"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "centers_number",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event') AND Design.studyDesign == 'Multicentric'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type == (C63536' OR 'C198230' OR 'C103159') AND Design.studyDesign == 'SEVCO:01043'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Data type in Excel version: </strong>unsigned integer</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.centersNumber"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "quantity"
+            }
+          ]
+        },
+        {
+          "shortName": "data_providers_number",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type == ('Registry' OR 'Secondary data source') AND Design.studyDesign == 'Multisite data collection'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type == ('C61393' OR '178') AND Design.studyDesign == 'SEVCO:01051'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Data type in Excel version:</strong> unsigned integer</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.dataProvidersNumber"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "quantity"
+            }
+          ]
+        },
+        {
+          "shortName": "subject",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type != 'Harmonisation project'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type != '201'; otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.subject"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "code",
+              "conceptList": [
+                {
+                  "concept": [
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Person"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Animal"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Other"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Unknown"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "sampling",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event'); otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type == ('C63536' OR 'C198230' OR 'C103159'); otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.sampling"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "method",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.sampling.method"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Probability"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Non-probability"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Mixed probability and non-probability"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Total universe/Complete enumeration"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Unknown"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Not applicable"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "probability_method",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.sampling.method == 'Probability'; otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.sampling.method == '034'; otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.sampling.probabilityMethod"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Simple random"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Systematic random"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Stratified"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Stratified: Proportional"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Stratified: Disproportional"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Cluster"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Cluster: Simple random"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Cluster: Stratified random"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Multistage"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "non_probability_method",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.sampling.method == 'Non-probability'; otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.sampling.method == 'C127781'; otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.sampling.nonProbabilityMethod"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Quota"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Respondent-assisted"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Purposive"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Availability"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "data_source",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type != 'Harmonisation project'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type != '201'; otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.dataSource"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "general",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "*",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.dataSource.general"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Biological samples"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Administrative databases"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Cognitive measurements"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Genealogical records"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Imaging data"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Medical records"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Registries"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Interview"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Questionnaire"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Physiological/Biochemical measurements"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Omics technology"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "biosamples",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "*",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..*, if Design.dataSource.general == 'Biological samples'; otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..*, if Design.dataSource.general == 'C70699'; otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.dataSource.biosamples"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Blood"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Buccal cells"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Cord blood"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "DNA"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Faeces"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Hair"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Immortalized cell lines"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Isolated pathogen"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Nail"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Plasma"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "RNA"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Saliva"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Serum"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Tissue (frozen)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Tissue (FFPE)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Urine"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other biological samples"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "imaging",
+              "type": "group",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "*",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..*, if Design.dataSource.general == 'Imaging data'; otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..*, if Design.dataSource.general == '031'; otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.imaging"
+                }
+              ],
+              "concept": [
+                {
+                  "shortName": "modality",
+                  "type": "item",
+                  "minimumMultiplicity": "1",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Design.imaging.modality"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "code",
+                      "example": [
+                        {
+                          "type": "neutral",
+                          "caption": "Magnetic Resonance",
+                          "#text": "MR"
+                        },
+                        {
+                          "type": "neutral",
+                          "caption": "Ultrasound",
+                          "#text": "US"
+                        },
+                        {
+                          "type": "neutral",
+                          "caption": "Structured Report Document",
+                          "#text": "SR"
+                        }
+                      ],
+                      "conceptList": [
+                        {
+                          "concept": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "shortName": "body_parts_examined",
+                  "type": "item",
+                  "minimumMultiplicity": "0",
+                  "maximumMultiplicity": "*",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Design.imaging.bodyPartsExamined"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "code",
+                      "example": [
+                        {
+                          "type": "neutral",
+                          "caption": "Abdomen [DICOM]",
+                          "#text": "818981001 [SCTID]"
+                        },
+                        {
+                          "type": "neutral",
+                          "caption": "Brain [DICOM]",
+                          "#text": "12738006 [SCTID]"
+                        },
+                        {
+                          "type": "neutral",
+                          "caption": "Chest [DICOM]",
+                          "#text": "43799004 [SCTID]"
+                        }
+                      ],
+                      "conceptList": [
+                        {
+                          "concept": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "omics",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "*",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..*, if Design.dataSource.general == 'Omics technology'; otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..*, if Design.dataSource.general == '033'; otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.dataSource.omics"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Biomarkers"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Genomics"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Metabolomics"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Transcriptomics"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Proteomics"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other omics technology"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "description",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.dataSource.description"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "primary_purpose",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event'); otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type == ('C63536' OR 'C198230' OR 'C103159'); otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.primaryPurpose"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "code",
+              "conceptList": [
+                {
+                  "concept": [
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Treatment"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Prevention"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Prognostic"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Diagnostic"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Supportive care"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Screening"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Health services research"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Basic science/Physiological study"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Device feasibility"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Pharmacogenetics"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Pharmacogenomics"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Health economics "
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Not applicable"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Other"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "eligibility_criteria",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type != 'Harmonisation project'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type != '201'; otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.eligibilityCriteria"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "age_min",
+              "type": "group",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.eligibilityCriteria.ageMin"
+                }
+              ],
+              "concept": [
+                {
+                  "shortName": "number",
+                  "type": "item",
+                  "minimumMultiplicity": "1",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                    },
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Data type in Excel version:</strong> integer</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Design.eligibilityCriteria.ageMin.number"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "quantity"
+                    }
+                  ]
+                },
+                {
+                  "shortName": "time_unit",
+                  "type": "item",
+                  "minimumMultiplicity": "1",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Design.eligibilityCriteria.ageMin.timeUnit"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "code",
+                      "conceptList": [
+                        {
+                          "concept": [
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Years"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Months"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Weeks"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Days"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Hours"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Minutes"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Weeks of gestation"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "age_max",
+              "type": "group",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.eligibilityCriteria.ageMax"
+                }
+              ],
+              "concept": [
+                {
+                  "shortName": "number",
+                  "type": "item",
+                  "minimumMultiplicity": "1",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                    },
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Data type in Excel version:</strong> integer</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Design.eligibilityCriteria.ageMax.number"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "quantity"
+                    }
+                  ]
+                },
+                {
+                  "shortName": "time_unit",
+                  "type": "item",
+                  "minimumMultiplicity": "1",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Design.eligibilityCriteria.ageMax.timeUnit"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "code",
+                      "conceptList": [
+                        {
+                          "concept": [
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Years"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Months"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Weeks"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Days"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Hours"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Minutes"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Weeks of gestation"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "genders",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "*",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.eligibilityCriteria.genders"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Male"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Female"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Diverse"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Not applicable"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "inclusion_criteria",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.eligibilityCriteria.inclusionCriteria"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "- First inclusion criterion; - Second inclusion criterion;"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "exclusion_criteria",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.eligibilityCriteria.exclusionCriteria"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "- First exclusion criterion; - Second exclusion criterion;"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "population",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type != 'Harmonisation project'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type != '201'; otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.population"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "coverage",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.population.coverage"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "International"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "National"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Regional"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "countries",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "*",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..*</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.population.countries"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Alpha-2 codes from ISO 3166-1 list"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "region",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.population.region"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "description",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.population.description"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "target_sample_size",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event'); otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type == ('C63536' OR 'C198230' OR 'C103159'); otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Data type in Excel version:</strong> integer</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.population.targetSampleSize"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "quantity"
+                }
+              ]
+            },
+            {
+              "shortName": "obtained_sample_size",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Data type in Excel version:</strong> integer</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.population.obtainedSampleSize"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "quantity"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "hypotheses",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event' OR 'Harmonisation project'); otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type == ('C63536' OR 'C198230' OR 'C103159' OR '201'); otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.hypotheses"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "shortName": "arms",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event') AND Design.studyDesign == 'Interventional research'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type == ('C63536' OR 'C198230' OR 'C103159') AND Design.studyDesign == 'SEVCO:01001'; otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.arms"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "label",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.arms.label"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "type",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.arms.type"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Experimental"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Active comparator"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Placebo comparator"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Sham comparator"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "No intervention"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "description",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.arms.description"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "groups",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event') AND Design.studyDesign == 'Observational research'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type == ('C63536' OR 'C198230' OR 'C103159') AND Design.studyDesign == 'SEVCO:01002'; otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.groups"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "label",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.groups.label"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "description",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.groups.description"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "interventions",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event') AND Design.studyDesign == 'Interventional research'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type == ('C63536' OR 'C198230' OR 'C103159') AND Design.studyDesign == 'SEVCO:01001'; otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.interventions"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "name",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.interventions.name"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "type",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.interventions.type"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Drug (including placebo)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Device (including sham)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Biological/Vaccine"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Procedure/Surgery"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Radiation"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Behavioral (e.g., psychotherapy, lifestyle counseling)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Genetic (including gene transfer, stem cell and recombinant DNA)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Dietary supplement (e.g., vitamins, minerals)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Combination product (combining a drug and device, a biological product and device; a drug and biological product; or a drug, biological product, and device)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Diagnostic test (e.g., imaging, in-vitro)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "description",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.interventions.description"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "arms_label",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "*",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.interventions.armsLabel"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "exposures",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if (Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event') AND Design.studyDesign == 'Observational research') OR Resource.classification.type == ('Registry' OR 'Secondary data source'); otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if (Resource.classification.type == ('C63536' OR 'C198230' OR 'C103159') AND Design.studyDesign == 'SEVCO:01002') OR Resource.classification.type == ('C61393' OR '178'); otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.exposures"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "name",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event'); otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type == ('C63536' OR 'C198230' OR 'C103159'); otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.exposures.name"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "type",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.exposures.type"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Drug (including placebo)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Device (including sham)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Biological/Vaccine"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Procedure/Surgery"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Radiation"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Behavioral (e.g., psychotherapy, lifestyle counseling)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Genetic (including gene transfer, stem cell and recombinant DNA)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Dietary supplement (e.g., vitamins, minerals)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Combination product (combining a drug and device, a biological product and device; a drug and biological product; or a drug, biological product, and device)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Diagnostic test (e.g., imaging, in-vitro)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "description",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.exposures.description"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "groups_label",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "*",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event'); otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type == ('C63536' OR 'C198230' OR 'C103159'); otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.exposures.groupsLabel"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "outcomes",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type != 'Harmonisation project'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type != '201'; otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.outcomes"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "title",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.outcomes.title"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "description",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.outcomes.description"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "type",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.outcomes.type"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Primary"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Secondary"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "time_frame",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.outcomes.timeFrame"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "comment",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type != 'Harmonisation project'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type != '201'; otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.comment"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "shortName": "assessments",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type != 'Harmonisation project'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*, if Resource.classification.type != '201'; otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.assessments"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "code",
+              "conceptList": [
+                {
+                  "concept": [
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Diet/Nutrition"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Physical activity"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Tobacco use"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Alcohol consumption"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Body weight"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Body height"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Waist circumference "
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Body Mass Index "
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Body fat percentage"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Sociodemographic information"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "data_sharing_plan",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type != 'Harmonisation project'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1, if Resource.classification.type != '201'; otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.dataSharingPlan"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "generally",
+              "type": "item",
+              "minimumMultiplicity": "1",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.dataSharingPlan.generally"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Yes, there is a plan to make data available"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "No, there is no plan to make data available"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Undecided, it is not yet known if data will be made available"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "supporting_information",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "*",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..*, if Design.dataSharingPlan.generally == 'Yes, there is a plan to make data available'; otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..*, if Design.dataSharingPlan.generally == 'C49488'; otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.dataSharingPlan.supportingInformation"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Data dictionary"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Study protocol"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Protocol amendment"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Statistical analysis plan"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Analytic code"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Informed consent form"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Clinical study report"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Manual of operations (SOP)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Case report form (template)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Questionnaire (template)"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Code book"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "time_frame",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.dataSharingPlan.generally == 'Yes, there is a plan to make data available'; otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.dataSharingPlan.generally == 'C49488'; otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.dataSharingPlan.timeFrame"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "access_criteria",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.dataSharingPlan.generally == 'Yes, there is a plan to make data available'; otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.dataSharingPlan.generally == 'C49488'; otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.dataSharingPlan.accessCriteria"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "description",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.dataSharingPlan.description"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "datashield",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.dataSharingPlan.datashield"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Yes"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "No"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Pending"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "request_data",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Data type in Excel version:</strong> url</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.dataSharingPlan.requestData"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "url",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Data type in Excel version:</strong> url</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.dataSharingPlan.url"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "record_linkage",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.provenance.dataSource == ('Manually collected' OR 'Automatically uploaded: Health Study Hub API'); otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.provenance.dataSource == ('06' OR '07'); otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.dataSharingPlan.recordLinkage"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "boolean"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "non_interventional",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if (Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event') AND Design.studyDesign == 'Observational research') OR Resource.classification.type == ('Registry' OR 'Secondary data source'); otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if (Resource.classification.type == ('C63536' OR 'C198230' OR 'C103159') AND Design.studyDesign == 'SEVCO:01002') OR Resource.classification.type == ('C61393' OR '178'); otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.nonInterventional"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "time_perspectives",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "*",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.nonInterventional.timePerspectives"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Retrospective"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Prospective"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Cross-sectional"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "target_follow_up_duration",
+              "type": "group",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.nonInterventional.targetFollowUpDuration"
+                }
+              ],
+              "concept": [
+                {
+                  "shortName": "number",
+                  "type": "item",
+                  "minimumMultiplicity": "1",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                    },
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Data type in Excel version:</strong> integer</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Design.nonInterventional.targetFollowUpDuration.number"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "quantity"
+                    }
+                  ]
+                },
+                {
+                  "shortName": "time_unit",
+                  "type": "item",
+                  "minimumMultiplicity": "1",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Design.nonInterventional.targetFollowUpDuration.timeUnit"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "code",
+                      "conceptList": [
+                        {
+                          "concept": [
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Years"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Months"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Weeks"
+                                }
+                              ]
+                            },
+                            {
+                              "name": [
+                                {
+                                  "language": "en-US",
+                                  "#text": "Days"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "shortName": "frequency",
+                  "type": "item",
+                  "minimumMultiplicity": "0",
+                  "maximumMultiplicity": "1",
+                  "comment": [
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                    },
+                    {
+                      "language": "en-US",
+                      "#text": "<p><strong>Data type in Excel version:</strong> integer</p>"
+                    }
+                  ],
+                  "property": [
+                    {
+                      "name": "Design.nonInterventional.targetFollowUpDuration.frequency"
+                    }
+                  ],
+                  "valueDomain": [
+                    {
+                      "type": "quantity"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "biospecimen_retention",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "*",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.nonInterventional.biospecimenRetention"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "None retained"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Samples with DNA"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Samples without DNA"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "biospecimen_description",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.nonInterventional.biospecimenRetention != 'None retained'; otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.nonInterventional.biospecimenRetention != 'C127776'; otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.nonInterventional.biospecimenDescription"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string",
+                  "example": [
+                    {
+                      "type": "neutral",
+                      "#text": "blood"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "interventional",
+          "type": "group",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "1",
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type == ('Study' OR 'Substudy' OR 'Data collection event') AND Design.studyDesign == 'Interventional research'; otherwise 0..0</p>"
+            },
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..1, if Resource.classification.type == ('C63536' OR 'C198230' OR 'C103159') AND Design.studyDesign == 'SEVCO:01001'; otherwise 0..0</p>"
+            }
+          ],
+          "property": [
+            {
+              "name": "Design.interventional"
+            }
+          ],
+          "concept": [
+            {
+              "shortName": "phase",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.interventional.phase"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Early-phase-1"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Phase-1"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Phase-1-phase-2"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Phase-2"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Phase-2a"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Phase-2b"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Phase-2-phase-3"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Phase-3"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Phase-3a"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Phase-3b"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Phase-4"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Other"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Not applicable"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shortName": "masking_description",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.studyDesign == 'Study with blinding'; otherwise 0..0</p>"
+                },
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1, if Design.studyDesign == 'NFDI4Health-016'; otherwise 0..0</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.interventional.maskingDescription"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "shortName": "off_label_use",
+              "type": "item",
+              "minimumMultiplicity": "0",
+              "maximumMultiplicity": "1",
+              "comment": [
+                {
+                  "language": "en-US",
+                  "#text": "<p><strong>Cardinality:</strong> 0..1</p>"
+                }
+              ],
+              "property": [
+                {
+                  "name": "Design.interventional.offLabelUse"
+                }
+              ],
+              "valueDomain": [
+                {
+                  "type": "code",
+                  "conceptList": [
+                    {
+                      "concept": [
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Yes"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "No"
+                            }
+                          ]
+                        },
+                        {
+                          "name": [
+                            {
+                              "language": "en-US",
+                              "#text": "Not applicable"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "id": "2.16.840.1.113883.3.1937.777.64.1.4",
+  "shortName": "nfdi4health_resource",
+  "defaultLanguage": "en-US",
+  "versionLabel": "4.0",
+  "concept": [
+    {
+      "shortName": "chronic_diseases_epidemiology",
+      "type": "group",
+      "minimumMultiplicity": "0",
+      "maximumMultiplicity": "*",
+      "property": [
+        {
+          "name": "ChronicDiseasesEpidemiology"
+        }
+      ],
+      "comment": [
+        {
+          "language": "en-US",
+          "#text": "<p><strong>Cardinality:</strong> 1..*, if Resource.chronicDiseases == 'Yes' AND Resource.classification.type != ('Study protocol' OR 'Informed consent form' OR 'Patient information sheet' OR 'Manual of operations (SOPs)' OR 'Statistical analysis plan' OR 'Data management plan' OR 'Case report form' OR 'Interview scheme\n                        and themes' OR 'Observation guide' OR 'Discussion guide' OR 'Participant tasks' OR 'Other study document' OR 'Other'); otherwise 0.. 0</p>"
+        },
+        {
+          "language": "en-US",
+          "#text": "<p><strong>Cardinality:</strong> 1..*, if Resource.chronicDiseases == 'True' AND Resource.classification.type != ('C93381' OR 'C16468' OR 'C15518' OR 'C115779' OR 'C115761' OR 'C115756' OR 'C40988' OR '016' OR '017' OR '018' OR '019' OR '021' OR 'C17649'); otherwise 0.. 0</p>"
+        }
+      ],
+      "concept": [
+        {
+          "shortName": "common_chronic_disease_name",
+          "type": "item",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "ChronicDiseasesEpidemiology.commonChronicDiseaseName"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "code",
+              "conceptList": [
+                {
+                  "concept": [
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Malignant neoplasms (C00-C97)"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Type 2 Diabetes mellitus   (E11-E14)"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Hyperlipidaemia (E78)"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Hypertensive diseases (I10-I15)"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Ischaemic heart diseases (I20-I25)"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Heart valve diseases  (I34-I39)"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Cardiac arrhythmia (I47-I49)"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Heart failure  (I50)"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Cerebrovascular diseases (I60-I69)"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Diseases of the circulatory system falling into multiple categories"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Data not collected for any of the above-listed diseases"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "data_collected",
+          "type": "item",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "1",
+          "property": [
+            {
+              "name": "ChronicDiseasesEpidemiology.dataCollected"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..1</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "code",
+              "conceptList": [
+                {
+                  "concept": [
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Prevalent"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Incident"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "information_sources",
+          "type": "item",
+          "minimumMultiplicity": "1",
+          "maximumMultiplicity": "*",
+          "property": [
+            {
+              "name": "ChronicDiseasesEpidemiology.informationSources"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 1..*</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "code",
+              "conceptList": [
+                {
+                  "concept": [
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Self-report (questionnaires or interviews), cases verified"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Self-report (questionnaires or interviews), cases not verified"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Administrative databases"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Biosamples"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Physical measures (e.g., clinical examination)"
+                        }
+                      ]
+                    },
+                    {
+                      "name": [
+                        {
+                          "language": "en-US",
+                          "#text": "Other"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shortName": "outcomes_verification_methods",
+          "type": "item",
+          "minimumMultiplicity": "0",
+          "maximumMultiplicity": "*",
+          "property": [
+            {
+              "name": "ChronicDiseasesEpidemiology.outcomesVerificationMethods"
+            }
+          ],
+          "comment": [
+            {
+              "language": "en-US",
+              "#text": "<p><strong>Cardinality:</strong> 0..*</p>"
+            }
+          ],
+          "valueDomain": [
+            {
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
