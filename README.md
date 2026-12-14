@@ -1,6 +1,6 @@
 # metadata-schema-utils
 
-This repository contains a set of Python scripts for managing and converting metadata schemas between different formats, including CSV, JSON Schema, Dataverse TSV, and i18n JSON files.
+This repository contains a set of Python scripts for managing and converting metadata schemas between ART-DECOR JSON, JSON Schema, Dataverse TSV, and i18n JSON files.
 
 ## Scripts overview
 
@@ -22,41 +22,64 @@ python json_schema_to_dataverse_tsv/json_schema_to_dataverse_tsv.py [options] js
 - `-r`, `--no-required`: Do not mark any fields as required in the output TSV.
 - `-o`, `--output-field-lists`: Output lists of controlled vocabulary, float, integer, and boolean fields to stdout.
 
-### 2. Schema to i18n JSON (`schema_to_i18n_json.py`)
+### 2. JSON Schema to i18n JSON (`json_schema_to_i18n_json.py`)
 
-This script converts either a metadata schema CSV or a JSON Schema into an i18n JSON file, typically used for internationalization and providing human-readable labels and descriptions in applications.
-
-#### Usage
-```bash
-python schema_to_i18n_json/schema_to_i18n_json.py schema_file
-```
-
-#### Arguments
-- `schema_file`: Path to the input schema file (must be `.csv` or `.json`).
-
-### 3. CSV to JSON Schema (`csv_to_json_schema.py`)
-
-This script converts a metadata schema defined in a CSV file into a JSON Schema.
-
-**Note:** This script relies on a project-specific, non-standard CSV input format. It is primarily intended for use within the context of the original project and may not be directly applicable to other CSV-based metadata definitions without modification.
+This script converts a JSON Schema into an i18n JSON file, typically used for internationalization and providing human-readable labels and descriptions in applications.
 
 #### Usage
 ```bash
-python csv_to_json_schema/csv_to_json_schema.py [options] csv_file
+python json_schema_to_i18n_json/json_schema_to_i18n_json.py schema_file
 ```
 
 #### Arguments
-- `csv_file`: Path to the input CSV file.
+- `schema_file`: Path to the input JSON Schema file (`.json`).
+
+Output is written to `<input_name>_i18n.json` in the current directory. For JSON
+Schema input the extractor reads titles, descriptions, input help, examples,
+types, enums, local `$ref` vocabularies, required fields, and array bounds. It also
+finds definitions inside `allOf`, `then`, and `else`, including the conditional
+layout produced by the ART-DECOR converter.
+
+### 3. ART-DECOR to JSON Schema (`art_decor_to_json_schema`)
+
+This tool merges ART-DECOR dataset JSON exports into a JSON Schema.
+
+#### Usage
+```bash
+python -m art_decor_to_json_schema \
+  core.json \
+  design.json \
+  nutri.json \
+  chronicdiseases.json \
+  recordlinkage.json \
+  -o MDS_V4_0_generated.json
+```
+
+#### Arguments
+- `json_files`: One or more ART-DECOR dataset JSON files. Supply files
+  together to resolve their cross-dataset conditions. Input file order does not
+  matter.
 
 #### Options
-- `-c`, `--no-conditions`: Do not parse conditions from cardinalities.
-- `-p`, `--postprocess`: Path to a custom Python script for post-processing the generated JSON Schema.
+- `-o`, `--output`: Output path; defaults to `MDS_V4_0_full.json` in the current
+  directory. An input dataset cannot be used as the output path.
+- `-c`, `--no-conditions`: Omit conditional cardinality and contributor-role rules.
+- `--language`: Language for titles, descriptions, and help text; defaults to
+  `en-US`. Vocabulary values and cardinality expressions use the English labels
+  supplied in these exports.
+- `-p`, `--postprocess`: Optional Python module defining `postprocess(schema)`
+  and returning the resulting schema.
+
+The implementation separates ART-DECOR normalization (`art_decor.py`), typed
+cardinality and expression parsing (`conditions.py`), JSON Schema rendering
+(`json_schema.py`), and NFDI4Health conventions (`nfdi4health.py`).
 
 ## Installation
 
 Ensure you have the required dependencies installed. Some scripts may require additional packages. You can find `requirements.txt` files in the respective script directories.
 
 ```bash
-pip install -r csv_to_json_schema/requirements.txt
-pip install -r schema_to_i18n_json/requirements.txt
+pip install -r art_decor_to_json_schema/requirements.txt
 ```
+
+Run the test suite with `pytest`.
